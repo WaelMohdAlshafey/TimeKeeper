@@ -1,4 +1,4 @@
-const CACHE_NAME = 'timekeeper-v3'; // Updated version to force refresh
+const CACHE_NAME = 'timekeeper-v5';
 const ASSETS = [
   'index.html',
   'manifest.json',
