@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TimeKeeper</title>
-<meta name="theme-color" content="#0b1220">
-<meta name="description" content="Manage your time and appointments in Arabic and English.">
+<meta name="theme-color" content="#4f46e5">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="styles.css">
@@ -35,7 +34,7 @@
   <section class="card">
     <h3 id="dayTitle" class="day-title"></h3>
     <div id="eventList" class="events"></div>
-    <p class="empty" id="emptyMsg" hidden></p>
+    <p class="empty-msg" id="emptyMsg" hidden></p>
   </section>
 </main>
 
@@ -46,7 +45,7 @@
   <div class="backdrop" data-close></div>
   <form id="form" class="sheet" novalidate>
     <div class="grabber"></div>
-    <h2 id="formTitle" style="margin-bottom:16px;"></h2>
+    <h2 id="formTitle" style="margin-bottom:20px; color:#1f2937;"></h2>
 
     <label>
       <span data-i18n="titleEn">Title (English)</span>
@@ -81,9 +80,11 @@
   </form>
 </div>
 
+<!-- Toast Notification -->
+<div id="toast" class="toast" hidden></div>
+
 <script src="app.js"></script>
 <script>
-  // Register Service Worker for PWA/Offline support
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed', err));
   }
