@@ -1,4 +1,4 @@
-const CACHE_NAME = 'timekeeper-v5';
+const CACHE_NAME = 'timekeeper-v8';
 const ASSETS = [
   'index.html',
   'manifest.json',
