@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TimeKeeper</title>
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="Manage your time and appointments in Arabic and English.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h2 id="appTitle">TimeKeeper</h2>
+  <div class="top-actions">
+    <button id="testBtn" class="icon-btn" title="Test Reminder">🔊</button>
+    <button id="notifBtn" class="icon-btn" title="Enable Notifications">🔔</button>
+    <button id="langBtn" class="icon-btn lang" title="Language">ع</button>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="cal-head">
+      <button id="prevMonth" class="icon-btn">‹</button>
+      <span id="monthLabel" class="month-label"></span>
+      <button id="nextMonth" class="icon-btn">›</button>
+    </div>
+    <div class="weekdays" id="weekdays"></div>
+    <div class="days" id="days"></div>
+  </section>
+
+  <section class="card">
+    <h3 id="dayTitle" class="day-title"></h3>
+    <div id="eventList" class="events"></div>
+    <p class="empty" id="emptyMsg" hidden></p>
+  </section>
+</main>
+
+<button id="fab" class="fab" aria-label="Add appointment">+</button>
+
+<!-- Form Modal -->
+<div class="modal" id="modal" hidden>
+  <div class="backdrop" data-close></div>
+  <form id="form" class="sheet" novalidate>
+    <div class="grabber"></div>
+    <h2 id="formTitle" style="margin-bottom:16px;"></h2>
+
+    <label>
+      <span data-i18n="titleEn">Title (English)</span>
+      <input id="fTitleEn" type="text" maxlength="80" placeholder="Dentist appointment" autocomplete="off">
+    </label>
+
+    <label>
+      <span data-i18n="titleAr">Title (Arabic)</span>
+      <input id="fTitleAr" type="text" maxlength="80" dir="rtl" placeholder="موعد طبيب الأسنان" autocomplete="off">
+    </label>
+
+    <div class="row">
+      <label><span data-i18n="date">Date</span><input id="fDate" type="date" required></label>
+      <label><span data-i18n="time">Time</span><input id="fTime" type="time" required></label>
+    </div>
+
+    <label>
+      <span data-i18n="priority">Priority</span>
+      <select id="fPriority"></select>
+    </label>
+
+    <label>
+      <span data-i18n="notes">Notes</span>
+      <textarea id="fNotes" rows="2" maxlength="300"></textarea>
+    </label>
+
+    <div class="actions">
+      <button type="button" id="deleteBtn" class="btn danger" hidden data-i18n="delete">Delete</button>
+      <button type="button" id="cancelBtn" class="btn ghost" data-i18n="cancel">Cancel</button>
+      <button type="submit" class="btn primary" data-i18n="save">Save</button>
+    </div>
+  </form>
+</div>
+
+<script src="app.js"></script>
+<script>
+  // Register Service Worker for PWA/Offline support
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed', err));
+  }
+</script>
+</body>
+</html>
