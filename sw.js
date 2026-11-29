@@ -1,8 +1,9 @@
-const CACHE_NAME = 'timekeeper-v8';
+const CACHE_NAME = 'timekeeper-v10'; // Final version to clear all old errors
 const ASSETS = [
   'index.html',
   'manifest.json',
-  'icon.png'
+  'launchericon-192x192.png',
+  'launchericon-512x512.png'
 ];
 
 self.addEventListener('install', (e) => {
