@@ -268,8 +268,13 @@
     el.fab.onclick = () => {
         el.form.reset();
         el.formTitle.textContent = translations[currentLang].addAppointment;
+        
+        // FIXED: Defaults to the CURRENT time, not 12:00
+        const now = new Date();
+        const currentTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
         document.getElementById('fDate').value = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
-        document.getElementById('fTime').value = "12:00";
+        document.getElementById('fTime').value = currentTime; 
+        
         el.deleteBtn.hidden = true;
         el.modal.hidden = false;
         el.form.dataset.editId = '';
@@ -354,13 +359,12 @@
     document.getElementById('nextMonth').onclick = () => { currentDate.setMonth(currentDate.getMonth() + 1); renderCalendar(); };
 
     // ==========================================
-    // FIXED REMINDERS (VOICE, TEXT, VIBRATION, RING)
+    // MOBILE REMINDER FIXES
     // ==========================================
     let notifiedEvents = new Set();
     let audioCtx;
 
-    // Mobile browsers block audio until the user touches the screen. 
-    // This unlocks the audio engine on the first tap.
+    // 1. Unlock Audio & Voices on first touch
     function unlockAudio() {
         if (!audioCtx) {
             audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -368,11 +372,33 @@
         if (audioCtx.state === 'suspended') {
             audioCtx.resume();
         }
+        // Force speech synthesis to load voices on mobile
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.getVoices();
+        }
     }
     document.body.addEventListener('click', unlockAudio);
     document.body.addEventListener('touchstart', unlockAudio);
 
-    // Check every 5 seconds for precise timing
+    // 2. Keep Screen Awake (Wake Lock API)
+    let wakeLock = null;
+    async function requestWakeLock() {
+        try {
+            if ('wakeLock' in navigator) {
+                wakeLock = await navigator.wakeLock.request('screen');
+            }
+        } catch (err) {
+            console.log("Wake Lock failed", err);
+        }
+    }
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+            requestWakeLock();
+        }
+    });
+    requestWakeLock();
+
+    // 3. The Timer (Checks every 5 seconds)
     setInterval(() => {
         const now = new Date();
         const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -385,22 +411,25 @@
                 triggerReminder(ev);
             }
         });
-    }, 5000); // 5000 ms = 5 seconds
+    }, 5000); 
 
     function triggerReminder(ev) {
         const title = currentLang === 'ar' && ev.titleAr ? ev.titleAr : ev.titleEn;
         const msg = currentLang === 'ar' ? `تذكير: لديك موعد ${title}` : `Reminder: You have an appointment for ${title}`;
         
-        // 1. System Text Notification
+        // 1. Mobile System Notification (via Service Worker - Much more reliable on phones)
         if ('Notification' in window && Notification.permission === 'granted') {
-            new Notification("TimeKeeper", { 
-                body: msg, 
-                icon: "launchericon-192x192.png",
-                requireInteraction: true // Keeps it on screen until tapped
+            navigator.serviceWorker.ready.then(reg => {
+                reg.showNotification("TimeKeeper", { 
+                    body: msg, 
+                    icon: "launchericon-192x192.png",
+                    vibrate: [500, 200, 500, 200, 500],
+                    requireInteraction: true // Keeps the notification on screen
+                });
             });
         }
 
-        // 2. On-Screen Text Alert (Toast)
+        // 2. On-Screen Toast
         el.toast.textContent = msg;
         el.toast.hidden = false;
         setTimeout(() => { el.toast.hidden = true; }, 10000);
@@ -412,22 +441,22 @@
 
         // 4. Ringing Sound
         try {
-            unlockAudio(); // Ensure audio is ready
+            unlockAudio(); 
             const oscillator = audioCtx.createOscillator();
             const gainNode = audioCtx.createGain();
-            oscillator.type = 'square'; // Harsher ring sound
+            oscillator.type = 'square'; 
             oscillator.frequency.value = 1000; 
             gainNode.gain.setValueAtTime(0.5, audioCtx.currentTime);
-            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1.5);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 2);
             oscillator.connect(gainNode);
             gainNode.connect(audioCtx.destination);
             oscillator.start();
-            oscillator.stop(audioCtx.currentTime + 1.5);
+            oscillator.stop(audioCtx.currentTime + 2);
         } catch (e) { console.log("Audio failed", e); }
 
         // 5. Voice Reminder
         if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel(); // clear any stuck voices
+            window.speechSynthesis.cancel(); 
             const utterance = new SpeechSynthesisUtterance(msg);
             utterance.lang = currentLang === 'ar' ? 'ar-SA' : 'en-US';
             utterance.volume = 1;
@@ -439,10 +468,10 @@
     document.getElementById('notifBtn').onclick = () => {
         if ('Notification' in window) {
             Notification.requestPermission().then(perm => {
-                if(perm === 'granted') alert("Notifications enabled!");
+                if(perm === 'granted') alert("Notifications enabled! Keep app open for alarms.");
             });
         }
-        unlockAudio(); // Unlock audio when they click this
+        unlockAudio(); 
     };
 
     document.getElementById('testBtn').onclick = () => {
