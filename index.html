@@ -14,72 +14,52 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 16px; padding-bottom: 90px; }
-
     header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
     header h2 { color: var(--accent); font-size: 22px; }
     .icon-btn { background: white; border: 1px solid var(--border); color: var(--text); border-radius: 50%; width: 42px; height: 42px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-    .icon-btn:active { background: #f9fafb; transform: scale(0.95); }
-
     .card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border: 1px solid var(--border); }
-    
     .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-weight: bold; font-size: 18px; }
     .weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 12px; font-weight: 600; color: var(--text-light); margin-bottom: 8px; text-transform: uppercase; }
     .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-    .day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; font-size: 14px; position: relative; color: var(--text); transition: all 0.2s; }
-    .day.empty { cursor: default; }
-    .day:hover:not(.empty) { background: #f3f4f6; }
-    .day.selected { background: var(--accent); color: white; font-weight: bold; box-shadow: 0 2px 6px rgba(79, 70, 229, 0.4); }
+    .day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; font-size: 14px; position: relative; color: var(--text); }
+    .day.selected { background: var(--accent); color: white; font-weight: bold; }
     .day.has-event::after { content: ''; position: absolute; bottom: 2px; width: 6px; height: 6px; background: #f59e0b; border-radius: 50%; }
     .day.selected.has-event::after { background: white; }
-
-    .day-title { font-size: 16px; margin-bottom: 16px; font-weight: 600; color: var(--text); border-bottom: 2px solid var(--bg); padding-bottom: 8px; }
-    .event-card { padding: 12px 16px; background: #ffffff; border-radius: 12px; margin-bottom: 10px; display: flex; gap: 16px; align-items: center; cursor: pointer; border-left: 6px solid; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: transform 0.1s; }
-    .event-card:active { transform: scale(0.98); }
-
+    .day-title { font-size: 16px; margin-bottom: 16px; font-weight: 600; border-bottom: 2px solid var(--bg); padding-bottom: 8px; }
+    .event-card { padding: 12px 16px; background: #ffffff; border-radius: 12px; margin-bottom: 10px; display: flex; gap: 16px; align-items: center; cursor: pointer; border-left: 6px solid; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
     .priority-0 { border-color: #10b981; background: #ecfdf5; }
     .priority-1 { border-color: #f59e0b; background: #fffbeb; }
     .priority-2 { border-color: #f97316; background: #fff7ed; }
     .priority-3 { border-color: #ef4444; background: #fef2f2; }
-
-    .ev-time { font-weight: 700; font-size: 14px; color: var(--text); min-width: 60px; }
+    .ev-time { font-weight: 700; font-size: 14px; min-width: 60px; }
     .ev-details { display: flex; flex-direction: column; gap: 4px; }
-    .ev-details strong { font-size: 15px; color: var(--text); }
-    .ev-priority { font-size: 12px; font-weight: 600; color: var(--text-light); text-transform: uppercase; }
     .empty-msg { color: var(--text-light); text-align: center; font-size: 14px; padding: 20px 0; }
-
-    .fab { position: fixed; bottom: 24px; right: 24px; width: 64px; height: 64px; border-radius: 50%; background: var(--accent); color: white; font-size: 32px; border: none; cursor: pointer; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4); z-index: 10; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
-    .fab:active { transform: scale(0.9); }
-
+    .fab { position: fixed; bottom: 24px; right: 24px; width: 64px; height: 64px; border-radius: 50%; background: var(--accent); color: white; font-size: 32px; border: none; cursor: pointer; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4); z-index: 10; display: flex; align-items: center; justify-content: center; }
     .modal { position: fixed; inset: 0; display: flex; align-items: flex-end; z-index: 100; }
     .modal[hidden] { display: none; }
-    .backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(2px); }
-    .sheet { position: relative; background: var(--card); width: 100%; border-radius: 24px 24px 0 0; padding: 24px; max-height: 90vh; overflow-y: auto; box-shadow: 0 -4px 12px rgba(0,0,0,0.1); animation: slideUp 0.3s ease-out; }
-    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-
-    .grabber { width: 48px; height: 6px; background: var(--border); border-radius: 3px; margin: 0 auto 20px; }
-    label { display: block; margin-bottom: 16px; font-size: 14px; font-weight: 600; color: var(--text); }
-    input, select, textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); margin-top: 6px; font-size: 16px; outline: none; }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); background: white; }
+    .backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.4); }
+    .sheet { position: relative; background: var(--card); width: 100%; border-radius: 24px 24px 0 0; padding: 24px; max-height: 90vh; overflow-y: auto; }
+    label { display: block; margin-bottom: 16px; font-size: 14px; font-weight: 600; }
+    input, select, textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); margin-top: 6px; font-size: 16px; }
     .row { display: flex; gap: 12px; }
     .row label { flex: 1; }
     .actions { display: flex; gap: 12px; margin-top: 24px; }
-    .btn { flex: 1; padding: 14px; border-radius: 12px; border: none; font-weight: bold; cursor: pointer; font-size: 16px; transition: opacity 0.2s; }
-    .btn:active { opacity: 0.8; }
+    .btn { flex: 1; padding: 14px; border-radius: 12px; border: none; font-weight: bold; cursor: pointer; font-size: 16px; }
     .primary { background: var(--accent); color: white; }
     .ghost { background: var(--bg); border: 1px solid var(--border); color: var(--text); }
     .danger { background: #fee2e2; color: #ef4444; }
     [hidden] { display: none !important; }
-
     [dir="rtl"] .event-card { border-left: none; border-right: 6px solid; }
     [dir="rtl"] .fab { right: auto; left: 24px; }
-
-    .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #1f2937; color: white; padding: 12px 24px; border-radius: 30px; font-size: 14px; font-weight: bold; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.2); animation: dropDown 0.3s ease-out; width: 90%; text-align: center;}
-    @keyframes dropDown { from { top: -50px; opacity: 0; } to { top: 20px; opacity: 1; } }
+    .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #1f2937; color: white; padding: 12px 24px; border-radius: 30px; font-size: 14px; font-weight: bold; z-index: 1000; width: 90%; text-align: center;}
+    
+    /* DEBUG LOG STYLES */
+    #debug-log { background: #000; color: #0f0; font-family: monospace; font-size: 12px; padding: 10px; border-radius: 8px; margin-top: 20px; max-height: 150px; overflow-y: auto; display: none; }
 </style>
 </head>
 <body>
 
-<!-- Hidden Audio Element for reliable mobile ringing -->
+<!-- Hidden reliable audio file -->
 <audio id="alarmSound" src="https://actions.google.com/sounds/v1/alarms/medium_bell_ringing_near.ogg" preload="auto"></audio>
 
 <header>
@@ -95,7 +75,7 @@
   <section class="card">
     <div class="cal-head">
       <button id="prevMonth" class="icon-btn">‹</button>
-      <span id="monthLabel" class="month-label"></span>
+      <span id="monthLabel"></span>
       <button id="nextMonth" class="icon-btn">›</button>
     </div>
     <div class="weekdays" id="weekdays"></div>
@@ -104,44 +84,28 @@
 
   <section class="card">
     <h3 id="dayTitle" class="day-title"></h3>
-    <div id="eventList" class="events"></div>
+    <div id="eventList"></div>
     <p class="empty-msg" id="emptyMsg" hidden></p>
   </section>
+  
+  <!-- DEBUG LOG FOR MOBILE -->
+  <div id="debug-log"></div>
 </main>
 
-<button id="fab" class="fab" aria-label="Add appointment">+</button>
+<button id="fab" class="fab">+</button>
 
 <div class="modal" id="modal" hidden>
   <div class="backdrop" data-close></div>
-  <form id="form" class="sheet" novalidate>
-    <div class="grabber"></div>
-    <h2 id="formTitle" style="margin-bottom:20px; color:#1f2937;"></h2>
-
-    <label>
-      <span data-i18n="titleEn">Title (English)</span>
-      <input id="fTitleEn" type="text" maxlength="80" placeholder="Dentist appointment" autocomplete="off">
-    </label>
-
-    <label>
-      <span data-i18n="titleAr">Title (Arabic)</span>
-      <input id="fTitleAr" type="text" maxlength="80" dir="rtl" placeholder="موعد طبيب الأسنان" autocomplete="off">
-    </label>
-
+  <form id="form" class="sheet">
+    <h2 id="formTitle" style="margin-bottom:20px;"></h2>
+    <label><span data-i18n="titleEn">Title (English)</span><input id="fTitleEn" type="text"></label>
+    <label><span data-i18n="titleAr">Title (Arabic)</span><input id="fTitleAr" type="text" dir="rtl"></label>
     <div class="row">
       <label><span data-i18n="date">Date</span><input id="fDate" type="date" required></label>
       <label><span data-i18n="time">Time</span><input id="fTime" type="time" required></label>
     </div>
-
-    <label>
-      <span data-i18n="priority">Priority</span>
-      <select id="fPriority"></select>
-    </label>
-
-    <label>
-      <span data-i18n="notes">Notes</span>
-      <textarea id="fNotes" rows="2" maxlength="300"></textarea>
-    </label>
-
+    <label><span data-i18n="priority">Priority</span><select id="fPriority"></select></label>
+    <label><span data-i18n="notes">Notes</span><textarea id="fNotes" rows="2"></textarea></label>
     <div class="actions">
       <button type="button" id="deleteBtn" class="btn danger" hidden data-i18n="delete">Delete</button>
       <button type="button" id="cancelBtn" class="btn ghost" data-i18n="cancel">Cancel</button>
@@ -153,24 +117,21 @@
 <div id="toast" class="toast" hidden></div>
 
 <script>
+    // DEBUG LOGGER
+    function logMsg(msg, isError = false) {
+        const logDiv = document.getElementById('debug-log');
+        logDiv.style.display = 'block';
+        logDiv.innerHTML += `<div style="color: ${isError ? 'red' : '#0f0'}">[${new Date().toLocaleTimeString()}] ${msg}</div>`;
+        logDiv.scrollTop = logDiv.scrollHeight;
+        console.log(msg);
+    }
+
     const DB = {
         getEvents: () => JSON.parse(localStorage.getItem('timekeeper_events')) || [],
         saveEvents: (events) => localStorage.setItem('timekeeper_events', JSON.stringify(events)),
-        addEvent: (event) => {
-            const events = DB.getEvents();
-            event.id = Date.now().toString();
-            events.push(event);
-            DB.saveEvents(events);
-        },
-        updateEvent: (updatedEvent) => {
-            let events = DB.getEvents();
-            events = events.map(e => e.id === updatedEvent.id ? updatedEvent : e);
-            DB.saveEvents(events);
-        },
-        deleteEvent: (id) => {
-            let events = DB.getEvents().filter(e => e.id !== id);
-            DB.saveEvents(events);
-        }
+        addEvent: (event) => { const e = DB.getEvents(); event.id = Date.now().toString(); e.push(event); DB.saveEvents(e); },
+        updateEvent: (updatedEvent) => { let e = DB.getEvents(); e = e.map(x => x.id === updatedEvent.id ? updatedEvent : x); DB.saveEvents(e); },
+        deleteEvent: (id) => { let e = DB.getEvents().filter(x => x.id !== id); DB.saveEvents(e); }
     };
 
     let currentDate = new Date();
@@ -178,75 +139,44 @@
     let currentLang = localStorage.getItem('lang') || 'en';
 
     const translations = {
-        en: {
-            appTitle: "TimeKeeper", addAppointment: "Add Appointment", editAppointment: "Edit Appointment",
-            titleEn: "Title (English)", titleAr: "Title (Arabic)", date: "Date", time: "Time",
-            priority: "Priority", notes: "Notes", save: "Save", cancel: "Cancel", delete: "Delete",
-            empty: "No appointments for this day.", priorities: ["Low", "Medium", "High", "Dangerous"]
-        },
-        ar: {
-            appTitle: "مدير الوقت", addAppointment: "إضافة موعد", editAppointment: "تعديل موعد",
-            titleEn: "العنوان (انجليزي)", titleAr: "العنوان (عربي)", date: "التاريخ", time: "الوقت",
-            priority: "الأهمية", notes: "ملاحظات", save: "حفظ", cancel: "إلغاء", delete: "حذف",
-            empty: "لا توجد مواعيد في هذا اليوم.", priorities: ["منخفض", "متوسط", "عالي", "خطير"]
-        }
+        en: { appTitle: "TimeKeeper", addAppointment: "Add Appointment", editAppointment: "Edit Appointment", titleEn: "Title (English)", titleAr: "Title (Arabic)", date: "Date", time: "Time", priority: "Priority", notes: "Notes", save: "Save", cancel: "Cancel", delete: "Delete", empty: "No appointments for this day.", priorities: ["Low", "Medium", "High", "Dangerous"] },
+        ar: { appTitle: "مدير الوقت", addAppointment: "إضافة موعد", editAppointment: "تعديل موعد", titleEn: "العنوان (انجليزي)", titleAr: "العنوان (عربي)", date: "التاريخ", time: "الوقت", priority: "الأهمية", notes: "ملاحظات", save: "حفظ", cancel: "إلغاء", delete: "حذف", empty: "لا توجد مواعيد في هذا اليوم.", priorities: ["منخفض", "متوسط", "عالي", "خطير"] }
     };
 
     const el = {
-        monthLabel: document.getElementById('monthLabel'), daysContainer: document.getElementById('days'),
-        weekdays: document.getElementById('weekdays'), dayTitle: document.getElementById('dayTitle'),
-        eventList: document.getElementById('eventList'), emptyMsg: document.getElementById('emptyMsg'),
-        modal: document.getElementById('modal'), form: document.getElementById('form'),
-        fab: document.getElementById('fab'), langBtn: document.getElementById('langBtn'),
-        prioritySelect: document.getElementById('fPriority'), deleteBtn: document.getElementById('deleteBtn'),
-        formTitle: document.getElementById('formTitle'), toast: document.getElementById('toast'),
-        alarmSound: document.getElementById('alarmSound')
+        monthLabel: document.getElementById('monthLabel'), daysContainer: document.getElementById('days'), weekdays: document.getElementById('weekdays'),
+        dayTitle: document.getElementById('dayTitle'), eventList: document.getElementById('eventList'), emptyMsg: document.getElementById('emptyMsg'),
+        modal: document.getElementById('modal'), form: document.getElementById('form'), fab: document.getElementById('fab'), langBtn: document.getElementById('langBtn'),
+        prioritySelect: document.getElementById('fPriority'), deleteBtn: document.getElementById('deleteBtn'), formTitle: document.getElementById('formTitle'), 
+        toast: document.getElementById('toast'), alarmSound: document.getElementById('alarmSound')
     };
 
     function renderCalendar() {
-        const year = currentDate.getFullYear();
-        const month = currentDate.getMonth();
-        
-        const monthNames = currentLang === 'ar' 
-            ? ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
-            : ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        const year = currentDate.getFullYear(), month = currentDate.getMonth();
+        const monthNames = currentLang === 'ar' ? ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"] : ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
         el.monthLabel.textContent = `${monthNames[month]} ${year}`;
-
-        const weekdays = currentLang === 'ar' 
-            ? ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"]
-            : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        const weekdays = currentLang === 'ar' ? ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"] : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
         el.weekdays.innerHTML = weekdays.map(d => `<div>${d}</div>`).join('');
-
         const firstDay = new Date(year, month, 1).getDay();
         const daysInMonth = new Date(year, month + 1, 0).getDate();
-        
         let html = '';
         for (let i = 0; i < firstDay; i++) html += `<div class="day empty"></div>`;
-        
         const events = DB.getEvents();
         for (let i = 1; i <= daysInMonth; i++) {
             const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
             const hasEvent = events.some(e => e.date === dateStr);
             const isSelected = selectedDate.getDate() === i && selectedDate.getMonth() === month && selectedDate.getFullYear() === year;
-            
-            html += `<div class="day ${isSelected ? 'selected' : ''} ${hasEvent ? 'has-event' : ''}" 
-                          onclick="selectDay(${year}, ${month}, ${i})">${i}</div>`;
+            html += `<div class="day ${isSelected ? 'selected' : ''} ${hasEvent ? 'has-event' : ''}" onclick="selectDay(${year}, ${month}, ${i})">${i}</div>`;
         }
         el.daysContainer.innerHTML = html;
     }
 
-    window.selectDay = (year, month, day) => {
-        selectedDate = new Date(year, month, day);
-        renderCalendar();
-        renderEvents();
-    }
+    window.selectDay = (year, month, day) => { selectedDate = new Date(year, month, day); renderCalendar(); renderEvents(); }
 
     function renderEvents() {
         const dateStr = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
         el.dayTitle.textContent = selectedDate.toLocaleDateString(currentLang === 'ar' ? 'ar-EG' : 'en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-        
         const events = DB.getEvents().filter(e => e.date === dateStr).sort((a, b) => a.time.localeCompare(b.time));
-        
         if (events.length === 0) {
             el.eventList.innerHTML = '';
             el.emptyMsg.hidden = false;
@@ -255,16 +185,7 @@
             el.emptyMsg.hidden = true;
             el.eventList.innerHTML = events.map(ev => {
                 const title = currentLang === 'ar' && ev.titleAr ? ev.titleAr : ev.titleEn;
-                const priority = translations[currentLang].priorities[ev.priority];
-                return `
-                    <div class="event-card priority-${ev.priority}" onclick="editEvent('${ev.id}')">
-                        <div class="ev-time">${ev.time}</div>
-                        <div class="ev-details">
-                            <strong>${title}</strong>
-                            <span class="ev-priority">${priority}</span>
-                        </div>
-                    </div>
-                `;
+                return `<div class="event-card priority-${ev.priority}" onclick="editEvent('${ev.id}')"><div class="ev-time">${ev.time}</div><div class="ev-details"><strong>${title}</strong><span class="ev-priority">${translations[currentLang].priorities[ev.priority]}</span></div></div>`;
             }).join('');
         }
     }
@@ -273,12 +194,9 @@
         el.form.reset();
         el.formTitle.textContent = translations[currentLang].addAppointment;
         const now = new Date();
-        const currentTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
         document.getElementById('fDate').value = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
-        document.getElementById('fTime').value = currentTime; 
-        el.deleteBtn.hidden = true;
-        el.modal.hidden = false;
-        el.form.dataset.editId = '';
+        document.getElementById('fTime').value = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        el.deleteBtn.hidden = true; el.modal.hidden = false; el.form.dataset.editId = '';
     };
 
     document.querySelector('[data-close]').onclick = () => el.modal.hidden = true;
@@ -287,7 +205,6 @@
     el.form.onsubmit = (e) => {
         e.preventDefault();
         const editId = el.form.dataset.editId;
-        
         const eventData = {
             id: editId || Date.now().toString(),
             titleEn: document.getElementById('fTitleEn').value,
@@ -297,39 +214,25 @@
             priority: parseInt(el.prioritySelect.value),
             notes: document.getElementById('fNotes').value
         };
-
-        if (editId) DB.updateEvent(eventData);
-        else DB.addEvent(eventData);
-
-        el.modal.hidden = true;
-        renderCalendar();
-        renderEvents();
+        if (editId) DB.updateEvent(eventData); else DB.addEvent(eventData);
+        el.modal.hidden = true; renderCalendar(); renderEvents();
+        logMsg(`Appointment saved: ${eventData.date} at ${eventData.time}`);
     };
 
     window.editEvent = (id) => {
-        const ev = DB.getEvents().find(e => e.id === id);
-        if (!ev) return;
-
+        const ev = DB.getEvents().find(e => e.id === id); if (!ev) return;
         el.formTitle.textContent = translations[currentLang].editAppointment;
-        document.getElementById('fTitleEn').value = ev.titleEn;
-        document.getElementById('fTitleAr').value = ev.titleAr;
-        document.getElementById('fDate').value = ev.date;
-        document.getElementById('fTime').value = ev.time;
-        el.prioritySelect.value = ev.priority;
-        document.getElementById('fNotes').value = ev.notes || '';
-        
-        el.form.dataset.editId = ev.id;
-        el.deleteBtn.hidden = false;
-        el.modal.hidden = false;
+        document.getElementById('fTitleEn').value = ev.titleEn; document.getElementById('fTitleAr').value = ev.titleAr;
+        document.getElementById('fDate').value = ev.date; document.getElementById('fTime').value = ev.time;
+        el.prioritySelect.value = ev.priority; document.getElementById('fNotes').value = ev.notes || '';
+        el.form.dataset.editId = ev.id; el.deleteBtn.hidden = false; el.modal.hidden = false;
     };
 
     el.deleteBtn.onclick = () => {
         const editId = el.form.dataset.editId;
         if (editId && confirm(currentLang === 'ar' ? "هل تريد حذف هذا الموعد؟" : "Delete this appointment?")) {
-            DB.deleteEvent(editId);
-            el.modal.hidden = true;
-            renderCalendar();
-            renderEvents();
+            DB.deleteEvent(editId); el.modal.hidden = true; renderCalendar(); renderEvents();
+            logMsg("Appointment deleted.");
         }
     };
 
@@ -338,69 +241,45 @@
         document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
         el.langBtn.textContent = currentLang === 'ar' ? 'EN' : 'ع';
         document.getElementById('appTitle').textContent = translations[currentLang].appTitle;
-        
         document.querySelectorAll('[data-i18n]').forEach(node => {
             const key = node.getAttribute('data-i18n');
             if (translations[currentLang][key]) node.textContent = translations[currentLang][key];
         });
-
         el.prioritySelect.innerHTML = translations[currentLang].priorities.map((p, i) => `<option value="${i}">${p}</option>`).join('');
-
-        renderCalendar();
-        renderEvents();
+        renderCalendar(); renderEvents();
     }
 
-    el.langBtn.onclick = () => {
-        currentLang = currentLang === 'en' ? 'ar' : 'en';
-        localStorage.setItem('lang', currentLang);
-        applyLanguage();
-    };
-
+    el.langBtn.onclick = () => { currentLang = currentLang === 'en' ? 'ar' : 'en'; localStorage.setItem('lang', currentLang); applyLanguage(); };
     document.getElementById('prevMonth').onclick = () => { currentDate.setMonth(currentDate.getMonth() - 1); renderCalendar(); };
     document.getElementById('nextMonth').onclick = () => { currentDate.setMonth(currentDate.getMonth() + 1); renderCalendar(); };
 
     // ==========================================
-    // EXTREME MOBILE REMINDER FIXES
+    // REMINDER ENGINE WITH DEBUGGING
     // ==========================================
     let notifiedEvents = new Set();
-    
-    // 1. Unlock Audio & Voices on first touch
-    function unlockAudio() {
-        // Play the audio silently to unlock it on mobile
-        el.alarmSound.volume = 0;
-        el.alarmSound.play().then(() => {
-            el.alarmSound.pause();
-            el.alarmSound.currentTime = 0;
-            el.alarmSound.volume = 1;
-        }).catch(e => console.log("Audio unlock failed, user needs to tap screen"));
 
-        // Force speech synthesis to load voices
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.getVoices();
-        }
+    // Unlock Audio
+    function unlockAudio() {
+        try {
+            el.alarmSound.volume = 0;
+            el.alarmSound.play().then(() => {
+                el.alarmSound.pause(); el.alarmSound.currentTime = 0; el.alarmSound.volume = 1;
+                logMsg("Audio system unlocked successfully.");
+            }).catch(e => logMsg("Audio unlock failed. Tap the screen again.", true));
+            if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+        } catch (e) { logMsg("Unlock error: " + e.message, true); }
     }
-    
     document.body.addEventListener('click', unlockAudio);
     document.body.addEventListener('touchstart', unlockAudio);
 
-    // 2. Keep Screen Awake
-    let wakeLock = null;
+    // Keep Awake
     async function requestWakeLock() {
-        try {
-            if ('wakeLock' in navigator) {
-                wakeLock = await navigator.wakeLock.request('screen');
-            }
-        } catch (err) {}
+        try { if ('wakeLock' in navigator) { await navigator.wakeLock.request('screen'); logMsg("Screen wake lock active."); } } catch (err) {}
     }
-    document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') {
-            requestWakeLock();
-            unlockAudio(); // Re-unlock if they come back to the app
-        }
-    });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { requestWakeLock(); unlockAudio(); } });
     requestWakeLock();
 
-    // 3. The Timer (Checks every 5 seconds)
+    // The Timer Loop
     setInterval(() => {
         const now = new Date();
         const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -408,74 +287,75 @@
 
         const events = DB.getEvents();
         events.forEach(ev => {
-            if (ev.date === todayStr && ev.time === currentTime && !notifiedEvents.has(ev.id)) {
+            // Normalize time just in case the mobile input outputs "2:30 PM"
+            let evTime = ev.time;
+            if (evTime.includes(' ')) {
+                let [time, modifier] = evTime.split(' ');
+                let [hours, minutes] = time.split(':');
+                if (hours === '12') hours = '00';
+                if (modifier === 'PM') hours = parseInt(hours, 10) + 12;
+                evTime = `${String(hours).padStart(2, '0')}:${minutes}`;
+            }
+
+            if (ev.date === todayStr && evTime === currentTime && !notifiedEvents.has(ev.id)) {
                 notifiedEvents.add(ev.id);
+                logMsg(`ALARM TRIGGERED for ${ev.titleEn} at ${ev.time}`);
                 triggerReminder(ev);
             }
         });
-    }, 5000); 
+    }, 2000); // Checks every 2 seconds for exact precision
 
     function triggerReminder(ev) {
         const title = currentLang === 'ar' && ev.titleAr ? ev.titleAr : ev.titleEn;
         const msg = currentLang === 'ar' ? `تذكير: لديك موعد ${title}` : `Reminder: You have an appointment for ${title}`;
         
-        // 1. System Notification
-        if ('Notification' in window && Notification.permission === 'granted') {
-            navigator.serviceWorker.ready.then(reg => {
-                reg.showNotification("TimeKeeper", { 
-                    body: msg, 
-                    icon: "launchericon-192x192.png",
-                    vibrate: [500, 200, 500, 200, 500]
-                });
-            });
-        }
-
-        // 2. On-Screen Toast
-        el.toast.textContent = msg;
-        el.toast.hidden = false;
-        setTimeout(() => { el.toast.hidden = true; }, 10000);
-
-        // 3. Vibration
-        if ('vibrate' in navigator) {
-            navigator.vibrate([1000, 500, 1000, 500, 1000]);
-        }
-
-        // 4. Ringing Sound (Using HTML5 Audio)
         try {
+            // 1. Ring Sound
             el.alarmSound.currentTime = 0;
-            el.alarmSound.play().catch(e => console.log("Audio blocked", e));
-        } catch (e) {}
+            el.alarmSound.play().then(() => logMsg("Alarm sound playing.")).catch(e => logMsg("Audio blocked by phone. Tap screen!", true));
 
-        // 5. Voice Reminder
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel(); 
-            const utterance = new SpeechSynthesisUtterance(msg);
-            utterance.lang = currentLang === 'ar' ? 'ar-SA' : 'en-US';
-            utterance.volume = 1;
-            utterance.rate = 0.9;
-            
-            // Delayed slightly to prevent overlapping with the ring sound
-            setTimeout(() => {
+            // 2. Text Notification
+            if ('Notification' in window && Notification.permission === 'granted') {
+                navigator.serviceWorker.ready.then(reg => {
+                    reg.showNotification("TimeKeeper", { body: msg, icon: "launchericon-192x192.png" });
+                    logMsg("System notification sent.");
+                });
+            }
+
+            // 3. Vibrate
+            if ('vibrate' in navigator) { navigator.vibrate([1000, 500, 1000, 500, 1000]); logMsg("Vibrating."); }
+
+            // 4. Voice
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); 
+                const utterance = new SpeechSynthesisUtterance(msg);
+                utterance.lang = currentLang === 'ar' ? 'ar-SA' : 'en-US';
+                utterance.onstart = () => logMsg("Voice started speaking.");
+                utterance.onerror = (e) => logMsg("Voice error: " + e.error, true);
                 window.speechSynthesis.speak(utterance);
-            }, 500);
-        }
+            }
 
-        // 6. Absolute Fallback: Force an Alert box (This interrupts everything on mobile)
-        setTimeout(() => {
-            alert(msg);
-        }, 1000);
+            // 5. On-Screen Toast
+            el.toast.textContent = msg; el.toast.hidden = false; setTimeout(() => { el.toast.hidden = true; }, 10000);
+
+            // 6. Ultimate Fallback
+            setTimeout(() => { alert(msg); }, 2000);
+
+        } catch (e) { logMsg("Reminder Error: " + e.message, true); }
     }
 
     document.getElementById('notifBtn').onclick = () => {
         if ('Notification' in window) {
             Notification.requestPermission().then(perm => {
-                if(perm === 'granted') alert("Notifications enabled! Keep app open for alarms.");
+                logMsg("Notification permission: " + perm);
+                if(perm === 'granted') alert("Notifications enabled!");
             });
         }
         unlockAudio(); 
     };
 
     document.getElementById('testBtn').onclick = () => {
+        logMsg("Test Button Clicked.");
         unlockAudio();
         triggerReminder({ titleEn: "Test Appointment", titleAr: "موعد تجريبي" });
     };
@@ -483,7 +363,7 @@
     applyLanguage();
 
     if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed', err));
+        navigator.serviceWorker.register('sw.js').catch(err => logMsg("SW Error: " + err.message, true));
     }
 </script>
 </body>
