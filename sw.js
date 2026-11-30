@@ -1,4 +1,4 @@
-const CACHE_NAME = 'timekeeper-v10'; // Final version to clear all old errors
+const CACHE_NAME = 'timekeeper-v13'; // Force update
 const ASSETS = [
   'index.html',
   'manifest.json',
